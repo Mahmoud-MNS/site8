@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سورة الكهف</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0f1a2b;
+      --card: rgba(255,255,255,0.08);
+      --card2: rgba(255,255,255,0.11);
+      --text: rgba(255,255,255,0.92);
+      --shadow: 0 18px 45px rgba(0,0,0,0.38);
+      --shadowSoft: 0 12px 26px rgba(0,0,0,0.25);
+      --radius: 18px;
+      --radiusSm: 14px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:"Tajawal", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 520px at 18% 0%, rgba(97,214,255,0.18), transparent 60%),
+        radial-gradient(1000px 600px at 92% 10%, rgba(135,247,192,0.14), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    .topbar{
+      position: sticky;
+      top:0;
+      z-index: 999;
+      display:flex;
+      flex-wrap: wrap;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      padding:12px 10px;
+      background: rgba(10,16,28,0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .navbtn{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:800;
+      font-size: 15px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(135deg, rgba(97,214,255,0.22), rgba(135,247,192,0.16));
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      white-space: nowrap;
+      line-height: 1;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .navbtn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(97,214,255,0.35);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.32);
+    }
+    .navbtn:active{ transform: translateY(0) scale(0.99); }
+
+    @media (max-width: 520px){
+      .topbar{ justify-content: stretch; gap:8px; padding: 10px; }
+      .navbtn{
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+        font-size: 14px;
+        padding: 12px 10px;
+      }
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 34px;
+    }
+
+    .hero{
+      max-width: 920px;
+      margin: 18px auto 14px;
+      padding: 16px 16px 12px;
+      text-align:center;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(135deg, rgba(97,214,255,0.14), rgba(135,247,192,0.10));
+      box-shadow: var(--shadowSoft);
+    }
+    .hero h1{
+      margin: 2px 0 6px;
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 900;
+    }
+
+    .card{
+      max-width: 920px;
+      margin: 14px auto 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      box-shadow: var(--shadow);
+      padding: 14px;
+      overflow: visible;
+    }
+
+    .basmala{
+      text-align:center;
+      font-weight: 900;
+      font-size: clamp(18px, 4.2vw, 22px);
+      line-height: 2.1;
+      margin: 6px 0 14px;
+      padding: 10px 12px;
+      border-radius: var(--radiusSm);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .quranBox{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.18);
+      padding: 14px 14px;
+      overflow: visible;
+    }
+
+    .quranText{
+      margin: 0;
+      font-weight: 700;
+      font-size: clamp(16px, 4.2vw, 22px);
+      line-height: 2.35;
+      padding-bottom: 6px;
+      color: rgba(255,255,255,0.95);
+      text-align: justify;
+      text-justify: inter-word;
+      overflow-wrap: anywhere;
+    }
+
+    .ayahNum{
+      display: inline-block;
+      margin: 0 6px;
+      padding: 2px 10px;
+      font-size: 0.85em;
+      font-weight: 900;
+      color: rgba(255, 244, 214, 0.92);
+      background: linear-gradient(135deg, rgba(185, 151, 91, 0.22), rgba(255, 244, 214, 0.08));
+      border: 1px solid rgba(255, 214, 160, 0.22);
+      border-radius: 999px;
+      vertical-align: middle;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .ayahNum::before{ content:"۞"; margin-left: 6px; opacity: .8; }
+
+    /* =========================================================
+       ✅ Auto-hide Navbar (ONLY this part added)
+       ========================================================= */
+    body{
+      padding-top: 74px; /* مساحة للشريط لأنه صار fixed */
+    }
+
+    .topbar{
+      position: fixed; /* override sticky */
+      top: 0;
+      left: 0;
+      right: 0;
+
+      transition:
+        transform 420ms cubic-bezier(.4,0,.2,1),
+        opacity 420ms cubic-bezier(.4,0,.2,1),
+        box-shadow 420ms cubic-bezier(.4,0,.2,1),
+        background 420ms cubic-bezier(.4,0,.2,1);
+      opacity: 0.98;
+    }
+
+    .topbar.nav--show{
+      transform: translateY(0);
+      opacity: 0.98;
+    }
+
+    .topbar.nav--hide{
+      transform: translateY(-110%);
+      opacity: 0;
+    }
+
+    .topbar.nav--shadow{
+      box-shadow: 0 14px 35px rgba(0,0,0,0.35);
+      background: rgba(10,16,28,0.82);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="topbar">
+    <a class="navbtn" href="index.html">☀️/🌙 الأذكار</a>
+    <a class="navbtn" href="tasbeeh.html">📿 المسبحة</a>
+    <a class="navbtn" href="kahf.html" aria-label="سورة الكهف"> سورة الكهف 📖</a>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>سورة الكهف</h1>
+    </header>
+
+    <section class="card">
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+      <div class="quranBox">
+        <p class="quranText" id="quranText"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const el = document.getElementById("quranText");
+      if(!el) return;
+
+      function toArabicIndic(num){
+        const map = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+        return String(num).split("").map(ch => (ch >= "0" && ch <= "9") ? map[ch.charCodeAt(0) - 48] : ch).join("");
+      }
+
+      function makeAyahNum(n){
+        const span = document.createElement("span");
+        span.className = "ayahNum";
+        span.textContent = toArabicIndic(n);
+        return span;
+      }
+
+      function forceStartFromAlhamd(text){
+        if(!text) return text;
+        let idx = text.indexOf("الْحَمْدُ");
+        if(idx !== -1) return text.slice(idx);
+        idx = text.indexOf("الحمد");
+        if(idx !== -1) return text.slice(idx);
+        return text;
+      }
+
+      async function fetchAllVerses(){
+        const chapter = 18;
+        const perPage = 50;
+        let page = 1;
+        let verses = [];
+
+        while(true){
+          const url =
+            `https://api.quran.com/api/v4/verses/by_chapter/${chapter}` +
+            `?fields=text_uthmani` +
+            `&per_page=${perPage}` +
+            `&page=${page}`;
+
+          const res = await fetch(url);
+          if(!res.ok) throw new Error("fetch_failed");
+          const data = await res.json();
+
+          const batch = data?.verses || [];
+          if(!batch.length) break;
+
+          verses = verses.concat(batch);
+
+          const totalPages = data?.pagination?.total_pages;
+          if(totalPages && page >= totalPages) break;
+          if(batch.length < perPage) break;
+
+          page += 1;
+        }
+
+        return verses;
+      }
+
+      async function run(){
+        try{
+          const verses = await fetchAllVerses();
+
+          el.textContent = "";
+
+          verses.forEach((v, i) => {
+            let text = v.text_uthmani || "";
+            if(i === 0) text = forceStartFromAlhamd(text);
+
+            el.appendChild(document.createTextNode(text + " "));
+            el.appendChild(makeAyahNum(v.verse_number));
+            el.appendChild(document.createTextNode(" "));
+          });
+
+        } catch(e){
+          el.textContent = "";
+        }
+      }
+
+      run();
+    })();
+  </script>
+
+  <script src="nav.js"></script>
+</body>
+</html>
